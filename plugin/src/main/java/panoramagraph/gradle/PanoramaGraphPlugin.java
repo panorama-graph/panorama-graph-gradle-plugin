@@ -51,6 +51,7 @@ public class PanoramaGraphPlugin implements Plugin<Project> {
     static final String DRY_RUN_PROPERTY = "panoramaGraph.dryRun";
     static final String VERSION_PROPERTY = "panoramaGraph.version";
     static final String KIND_PROPERTY = "panoramaGraph.kind";
+    static final String TYPE_PROPERTY = "panoramaGraph.type";
 
     /** Propriedades de sistema que a biblioteca de teste lê (as mesmas em {@code ArchitectureExportListener}). */
     static final String EXPORT_DIR_PROPERTY = "panoramaGraph.exportDir";
@@ -90,6 +91,7 @@ public class PanoramaGraphPlugin implements Plugin<Project> {
         extension.getServerUrl().convention(project.getProviders().gradleProperty(URL_PROPERTY)
                 .orElse(project.getProviders().environmentVariable(URL_ENV)));
         extension.getComponentKind().convention(project.getProviders().gradleProperty(KIND_PROPERTY));
+        extension.getComponentType().convention(project.getProviders().gradleProperty(TYPE_PROPERTY));
 
         // Os plugins de build de onde saem o SBOM e o uso de dependências são aplicados aqui: quem adota o plugin não
         // precisa declará-los nem configurá-los. Se o projeto também os declara, aplicar de novo não muda nada. Vêm
@@ -311,6 +313,7 @@ public class PanoramaGraphPlugin implements Plugin<Project> {
             task.getArtifactsDir().set(extension.getOutputDir());
             task.getServerUrl().set(extension.getServerUrl());
             task.getComponentKind().set(extension.getComponentKind());
+            task.getComponentType().set(extension.getComponentType());
             task.getArtifactVersion().set(project.getProviders().gradleProperty(VERSION_PROPERTY));
             task.getDryRun().set(project.getProviders().gradleProperty(DRY_RUN_PROPERTY)
                     .map(v -> v.isEmpty() || Boolean.parseBoolean(v)).orElse(false));

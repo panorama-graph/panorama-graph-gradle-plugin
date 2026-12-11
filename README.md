@@ -67,9 +67,12 @@ panoramaGraph {
     springTest = false                                      // não põe a biblioteca de teste (sem valor: põe se o projeto for Spring)
     serviceVersionPattern = '^(.+)-v(\\d+)$'                // padrão: catalog-api-v1 é o serviço catalog-api, versão 1
     serverUrl = 'https://graph.example.com/receiver'       // padrão: -PpanoramaGraph.url ou PANORAMA_GRAPH_URL
-    componentKind = 'bff'                                   // padrão: service (ou -PpanoramaGraph.kind)
+    componentKind = 'web'                                   // natureza; padrão: service (ou -PpanoramaGraph.kind)
+    componentType = 'bff'                                   // tipo da organização (ou -PpanoramaGraph.type)
 }
 ```
+
+**Natureza e tipo.** `componentKind` é a natureza do componente, fixa no modelo do grafo: `service`, `job`, `web`, `mobile`, `terminal`, `library` ou `infra`. `bff` e `frontend` são nomes antigos, que a API grava como `service` e `web`. O papel no vocabulário da organização (BFF, proxy de fornecedor, serviço de domínio) é o `componentType`: o nome de um tipo cadastrado no catálogo do grafo, que vira `OF_TYPE` para `component-type:<tipo>`. O build afirma só a ligação; o tipo em si (nome, camada e alcance) vem do catálogo. Um BFF é `componentType = 'bff'`, com a natureza padrão (`service`).
 
 **APIs versionadas.** O grafo guarda uma API por versão (`api:catalog-api/v1/http`). Versão no código, pelo primeiro segmento do caminho (`/v1/products`), sai do OpenAPI e dos clientes sem configuração. Versão na infraestrutura (o cliente chama `catalog-api-v1`) sai dos clientes pelo `serviceVersionPattern`; do lado do provedor, o build não a sabe (o `spring.application.name` é sem versão), e quem a afirma é o `graph-deployments`, pelo Service com a versão no nome.
 
@@ -92,7 +95,8 @@ class ApplicationTest {
 | `panoramaGraph.url` | URL do `graph-receiver` (ou a variável `PANORAMA_GRAPH_URL`, ou `serverUrl` no build) |
 | `panoramaGraph.dryRun` | Só confere: o receptor monta os retratos e não grava. Para o pipeline de MR |
 | `panoramaGraph.version` | Versão do artefato, quando o pipeline a calcula depois do build que gerou o manifesto |
-| `panoramaGraph.kind` | `kind` do componente no grafo (padrão: service) |
+| `panoramaGraph.kind` | `kind` do componente no grafo, a natureza (padrão: service) |
+| `panoramaGraph.type` | Tipo do componente no vocabulário da organização, cadastrado no catálogo (vira `OF_TYPE`) |
 
 A identidade do componente vem de dois arquivos. O nome, que é a chave do componente no grafo, vem do `application.json` (o `spring.application.name`); sem ele, é o fim do caminho do repositório. O repositório e o commit vêm do `manifest.json`, que o build gera com as variáveis do CI (GitLab, GitHub) ou com o git.
 

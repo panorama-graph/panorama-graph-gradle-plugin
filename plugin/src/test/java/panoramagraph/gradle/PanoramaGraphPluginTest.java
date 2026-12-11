@@ -322,7 +322,7 @@ class PanoramaGraphPluginTest {
         try {
             build("""
                     plugins { id 'java'; id 'panorama-graph' }
-                    panoramaGraph { componentKind = 'bff' }
+                    panoramaGraph { componentType = 'bff' }
                     """);
             source("build/pacts/web-catalog.json", "{\"consumer\":{\"name\":\"web\"}}");
             String url = "http://localhost:" + receiver.getAddress().getPort();
@@ -334,7 +334,7 @@ class PanoramaGraphPluginTest {
                     .startsWith("{\"format\":\"panorama-graph-build/1\",\"files\":{")
                     .contains("\"manifest.json\":{")
                     .contains("\"pacts/web-catalog.json\":{\"consumer\":{\"name\":\"web\"}}")
-                    .contains("\"options\":{\n  \"kind\": \"bff\",\n  \"version\": \"1.4.0\"\n}")
+                    .contains("\"options\":{\n  \"type\": \"bff\",\n  \"version\": \"1.4.0\"\n}")
                     .endsWith("\"dryRun\":false}");
             assertThat(result.getOutput()).contains("componente example/catalog (serviço catalog): linha principal");
         } finally {

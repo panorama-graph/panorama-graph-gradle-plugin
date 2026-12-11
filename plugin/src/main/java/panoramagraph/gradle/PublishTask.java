@@ -42,10 +42,15 @@ public abstract class PublishTask extends DefaultTask {
     @Optional
     public abstract Property<String> getServerUrl();
 
-    /** {@code kind} do componente: service, bff, frontend, job, library (padrão do receptor: service). */
+    /** {@code kind} do componente, a natureza: service, job, web, mobile, terminal, library ou infra (padrão do receptor: service). */
     @Input
     @Optional
     public abstract Property<String> getComponentKind();
+
+    /** Tipo do componente no vocabulário da organização (ex.: bff), cadastrado no catálogo: vira {@code OF_TYPE}. */
+    @Input
+    @Optional
+    public abstract Property<String> getComponentType();
 
     /** Versão do artefato, quando difere da do build que gerou o manifesto (ex.: a calculada pelo pipeline). */
     @Input
@@ -105,6 +110,9 @@ public abstract class PublishTask extends DefaultTask {
         Map<String, Object> options = new LinkedHashMap<>();
         if (getComponentKind().isPresent()) {
             options.put("kind", getComponentKind().get());
+        }
+        if (getComponentType().isPresent() && !getComponentType().get().isBlank()) {
+            options.put("type", getComponentType().get());
         }
         if (getArtifactVersion().isPresent() && !getArtifactVersion().get().isBlank()) {
             options.put("version", getArtifactVersion().get());

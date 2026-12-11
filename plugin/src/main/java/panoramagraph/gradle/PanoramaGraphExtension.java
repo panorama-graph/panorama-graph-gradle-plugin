@@ -51,6 +51,15 @@ public abstract class PanoramaGraphExtension {
      */
     public abstract Property<String> getServerUrl();
 
-    /** {@code kind} do componente no grafo: service, bff, frontend, job, library (padrão: service). */
+    /**
+     * {@code kind} do componente no grafo, a natureza: service, job, web, mobile, terminal, library ou infra (padrão:
+     * service). bff e frontend são nomes antigos, que a API grava como service e web.
+     */
     public abstract Property<String> getComponentKind();
+
+    /**
+     * Tipo do componente no vocabulário da organização (ex.: bff, domain-service): o nome de um tipo cadastrado no
+     * catálogo do grafo. O build afirma só a ligação ({@code OF_TYPE}); o tipo em si vem do catálogo.
+     */
+    public abstract Property<String> getComponentType();
 }
